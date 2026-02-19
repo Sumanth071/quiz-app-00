@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header" id="header">
+      <div class="header-left">
+        <h1 class="logo">Quiz<span class="accent">.</span></h1>
+        <span class="category-badge hidden" id="categoryBadge"></span>
+      </div>
+      <div class="header-right">
+        <div class="high-score" id="highScoreWrap">
+          <span class="high-score-label">Best</span>
+          <span class="high-score-value" id="highScore">0</span>
+        </div>
+        <div class="score-badge hidden" id="scoreBadge">
+          <span class="score-label">Score</span>
+          <span class="score-value" id="headerScore">0</span>
+        </div>
+        <div class="timer hidden" id="timer">
+          <svg class="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          <span id="timerValue">15</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="progress-strip hidden" id="progressStrip">
+      <span class="progress-text">Question <span id="current">1</span> of <span id="total">10</span></span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <main>
+      <section id="start-screen" class="screen active">
+        <div class="hero">
+          <div class="hero-icon">?</div>
+          <h2>Ready to test your knowledge?</h2>
+          <p>Choose a category and answer before time runs out. Each correct answer adds to your score.</p>
+        </div>
+        <div class="category-grid">
+          <button class="category-card" data-category="all">
+            <span class="category-icon">🌍</span>
+            <span class="category-name">All Topics</span>
+            <span class="category-count">10 questions</span>
+          </button>
+          <button class="category-card" data-category="geography">
+            <span class="category-icon">🗺️</span>
+            <span class="category-name">Geography</span>
+            <span class="category-count">4 questions</span>
+          </button>
+          <button class="category-card" data-category="science">
+            <span class="category-icon">🔬</span>
+            <span class="category-name">Science</span>
+            <span class="category-count">3 questions</span>
+          </button>
+          <button class="category-card" data-category="history">
+            <span class="category-icon">📜</span>
+            <span class="category-name">History</span>
+            <span class="category-count">3 questions</span>
+          </button>
+        </div>
+        <div class="options">
+          <label class="toggle-row">
+            <input type="checkbox" id="shuffleToggle" checked>
+            <span class="toggle-label">Shuffle questions</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="timerToggle" checked>
+            <span class="toggle-label">Timer per question</span>
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-label">Timer duration</span>
+            <select id="timerSelect" class="timer-select">
+              <option value="10">10 seconds</option>
+              <option value="15" selected>15 seconds</option>
+              <option value="20">20 seconds</option>
+              <option value="30">30 seconds</option>
+            </select>
+          </label>
+        </div>
+        <button id="startBtn" class="btn btn-primary">
+          <span>Start Quiz</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </section>
+
+      <section id="quiz-screen" class="screen">
+        <div class="quiz-card">
+          <span class="question-number" id="questionNum">Q1</span>
+          <h2 id="question"></h2>
+          <ul id="choices" role="listbox"></ul>
+          <p class="keyboard-hint">Press <kbd>1</kbd>–<kbd>4</kbd> to select, <kbd>Enter</kbd> for next</p>
+          <div class="quiz-footer">
+            <button id="skipBtn" class="btn btn-ghost hidden">Skip</button>
+            <button id="nextBtn" class="btn btn-primary hidden">
+              <span>Next Question</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen">
+        <div class="result-card">
+          <div class="result-header">
+            <div class="result-icon" id="resultIcon">🎉</div>
+            <h2>Quiz Complete!</h2>
+            <p class="result-score">You scored <strong id="score">0</strong> out of <strong id="max">36</strong></p>
+            <p class="result-high" id="resultHigh"></p>
+            <div class="result-percent">
+              <svg class="percent-ring" viewBox="0 0 100 100">
+                <circle class="percent-bg" cx="50" cy="50" r="45"/>
+                <circle class="percent-fill" id="percentRing" cx="50" cy="50" r="45"/>
+              </svg>
+              <span class="percent-text" id="percentText">0%</span>
+            </div>
+          </div>
+          <div class="review-section hidden" id="reviewSection">
+            <h3>Review mistakes</h3>
+            <div id="reviewList"></div>
+          </div>
+          <div class="result-actions">
+            <button id="restartBtn" class="btn btn-primary">Try Again</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
